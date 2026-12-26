@@ -1,0 +1,115 @@
+==================
+Sequence of tokens
+==================
+
+// A let statement.
+Let =
+  'let' Name '=' Expr ';'
+
+---
+
+(grammar
+  (comment)
+  (node
+    (definition)
+    (rule
+      (alternation
+        (sequence
+          (token
+            (token_identifier))
+          (node_rule
+            (identifier))
+          (token
+            (token_identifier))
+          (node_rule
+            (identifier))
+          (token
+            (token_identifier)))))))
+
+==================
+Alternation and postfix operators
+==================
+
+Item = Function | Struct* | 'pub'?
+
+---
+
+(grammar
+  (node
+    (definition)
+    (rule
+      (alternation
+        (sequence
+          (node_rule
+            (identifier)))
+        (sequence
+          (repetition
+            (node_rule
+              (identifier))))
+        (sequence
+          (optional
+            (token
+              (token_identifier))))))))
+
+==================
+Groups and labels
+==================
+
+Binary = left:Expr op:('+' | '-') right:Expr
+
+---
+
+(grammar
+  (node
+    (definition)
+    (rule
+      (alternation
+        (sequence
+          (label
+            (label_name)
+            (node_rule
+              (identifier)))
+          (label
+            (label_name)
+            (rule
+              (alternation
+                (sequence
+                  (token
+                    (token_identifier)))
+                (sequence
+                  (token
+                    (token_identifier))))))
+          (label
+            (label_name)
+            (node_rule
+              (identifier))))))))
+
+==================
+Several nodes and escaped quotes
+==================
+
+Char = '\'' // quote
+| '\\'
+Unit = Char
+
+---
+
+(grammar
+  (node
+    (definition)
+    (rule
+      (alternation
+        (sequence
+          (token
+            (token_identifier)))
+        (comment)
+        (sequence
+          (token
+            (token_identifier))))))
+  (node
+    (definition)
+    (rule
+      (alternation
+        (sequence
+          (node_rule
+            (identifier)))))))

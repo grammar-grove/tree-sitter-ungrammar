@@ -1,0 +1,35 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "ungrammar",
+      "camelcase": "Ungrammar",
+      "title": "Ungrammar",
+      "scope": "source.ungrammar",
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "locals": "queries/locals.scm",
+      "file-types": ["ungram"],
+      "injection-regex": "^ungrammar$",
+      "path": "."
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Ungrammar grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Philipp Mildenberger",
+        "email": "philipp@mildenberger.me"
+      },
+      {
+        "name": "Amaan Qureshi",
+        "email": "amaanq12@gmail.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-ungrammar"
+    }
+  }
+}

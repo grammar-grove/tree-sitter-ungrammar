@@ -1,0 +1,8 @@
+// Arithmetic
+Expr = lhs:Term ('+' Term)*
+// <- keyword
+//   ^ operator
+//     ^ label
+//         ^ variable
+//              ^ punctuation.bracket
+//               ^ string
